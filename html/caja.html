@@ -1,18 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Caja · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="caja">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-caja">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Caja</h1>
+              <p class="sub">Revisa la cuenta, cobra e imprime la factura.</p>
+            </div>
+            <div class="resumen-dia" id="resumen-dia"></div>
+          </div>
+          <h2 class="subtitulo">Mesas por cobrar</h2>
+          <div class="mapa-mesas chico" id="mesas-cobrar"></div>
+          <div class="caja-grid">
+            <div id="cuenta"></div>
+            <div id="pago"></div>
+          </div>
+          <h2 class="subtitulo">Facturas de hoy</h2>
+          <div class="card tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>N.°</th>
+                  <th>Hora</th>
+                  <th>Mesa</th>
+                  <th>Pago</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="facturas-hoy"></tbody>
+            </table>
+          </div>
+          <h2 class="subtitulo">Novedades de hoy <small>(cancelaciones, cambios y anulaciones)</small></h2>
+          <div class="card pad" id="novedades"></div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

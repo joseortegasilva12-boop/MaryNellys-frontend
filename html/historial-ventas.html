@@ -1,18 +1,81 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Historial de ventas · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="historial-ventas">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-ventas">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Historial de ventas</h1>
+              <p class="sub">Todas las facturas, con quién atendió, quién cobró y las anulaciones.</p>
+            </div>
+            <button class="btn btn-sec" id="btn-csv" data-accion="csv">Descargar CSV</button>
+          </div>
+          <div class="tarjetas-resumen" id="resumen"></div>
+          <div class="card barra-filtros">
+            <label class="filtro">Desde
+              <input id="f-desde" type="date">
+            </label>
+            <label class="filtro">Hasta
+              <input id="f-hasta" type="date">
+            </label>
+            <label class="filtro">Pago
+              <select id="f-metodo">
+                <option value="">Todos</option>
+                <option>Efectivo</option>
+                <option>Nequi</option>
+                <option>Tarjeta</option>
+              </select>
+            </label>
+            <label class="filtro">Estado
+              <select id="f-estado">
+                <option value="">Todos</option>
+                <option value="pagada">Pagadas</option>
+                <option value="anulada">Anuladas</option>
+              </select>
+            </label>
+            <label class="filtro crece">Buscar
+              <input id="f-texto" type="search" placeholder="N.° de factura, mesa, mesero o plato…">
+            </label>
+          </div>
+          <div class="card tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>N.°</th>
+                  <th>Fecha</th>
+                  <th>Mesa</th>
+                  <th>Atendió / cobró</th>
+                  <th>Pago</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-ventas"></tbody>
+            </table>
+          </div>
+          <h2 class="subtitulo">Cancelaciones, cambios y anulaciones <small>(mismo rango de fechas)</small></h2>
+          <div class="card pad" id="novedades"></div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

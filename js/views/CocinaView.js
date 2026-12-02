@@ -1,5 +1,5 @@
 // Tablero KDS de la cocina: dos columnas (pendiente y lista), semáforo de tiempos y avisos de cambios/cancelaciones.
-import { esc } from "./dom.js";
+import { $, esc } from "./dom.js";
 import { ESTADO_COMANDA } from "../models/ComandaModel.js";
 
 const ACCION = { pendiente: "Marcar como lista", lista: "Entregada" };
@@ -18,9 +18,9 @@ const tarjeta = (c, estado) => c.tipo === "aviso" ? `
         <button class="btn btn-oro btn-ancho" data-comanda="${c.id}" data-estado="${c.siguiente}">${ACCION[estado]}</button>
       </article>`;
 
-export function renderizar(contenedor, comandasPorEstado) {
-  contenedor.innerHTML = `<div class="kds">${Object.keys(ESTADO_COMANDA).map((estado) => `
-    <section class="kds-col ${estado}"><h2>${ESTADO_COMANDA[estado]} <span class="contador">${comandasPorEstado[estado].length}</span></h2>
-      ${comandasPorEstado[estado].map((c) => tarjeta(c, estado)).join("") || `<p class="vacio-kds">Sin comandas</p>`}
-    </section>`).join("")}</div>`;
+export function renderizar(comandasPorEstado) {
+  Object.keys(ESTADO_COMANDA).forEach((estado) => {
+    $(`#contador-${estado}`).textContent = comandasPorEstado[estado].length;
+    $(`#lista-${estado}`).innerHTML = comandasPorEstado[estado].map((c) => tarjeta(c, estado)).join("") || `<p class="vacio-kds">Sin comandas</p>`;
+  });
 }

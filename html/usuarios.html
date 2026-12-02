@@ -1,18 +1,49 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Equipo · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="usuarios">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-equipo">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Equipo</h1>
+              <p class="sub">Solo tú, como administrador, puedes agregar personas y darles acceso al sistema.</p>
+            </div>
+            <button class="btn btn-oro" id="btn-nuevo-integrante" data-accion="nuevo">+ Nuevo integrante</button>
+          </div>
+          <div class="card tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Cargo</th>
+                  <th>Acceso al sistema</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-equipo"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

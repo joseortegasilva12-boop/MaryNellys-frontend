@@ -3,18 +3,6 @@ import { $, esc, moneda, abrirModal, campo } from "./dom.js";
 import { CATEGORIAS } from "../models/PlatoModel.js";
 export { mostrarErroresFormulario, leerFormulario } from "./dom.js";
 
-export function renderizarBase(contenedor) {
-  contenedor.innerHTML = `
-    <div class="cabecera-pagina"><div><h1>Gestión de platos</h1><p class="sub">Crea, edita y activa los platos que ve el cliente en la carta.</p></div>
-      <button class="btn btn-oro" data-accion="nuevo">+ Nuevo plato</button></div>
-    <div class="card barra-filtros">
-      <input type="search" id="buscar" placeholder="Buscar por nombre, descripción o etiqueta…" aria-label="Buscar platos">
-      <select id="filtro-cat" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
-        ${CATEGORIAS.map((c) => `<option>${c}</option>`).join("")}</select></div>
-    <div class="card tabla-caja"><table class="tabla"><thead><tr><th>Plato</th><th>Categoría</th><th>Precio</th><th>Disponible</th><th></th></tr></thead>
-      <tbody id="tabla-platos"></tbody></table></div>`;
-}
-
 export function renderizarTabla(platos, rutaImagen) {
   $("#tabla-platos").innerHTML = platos.length ? platos.map((p) => `
     <tr>

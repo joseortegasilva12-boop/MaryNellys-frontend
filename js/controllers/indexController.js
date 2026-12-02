@@ -41,8 +41,7 @@ async function iniciar() {
   if (estado.status !== 200) return Vista.mostrarSinConexion(estado.data.mensaje ?? "No se pudo consultar el servidor.");
 
   const registro = !estado.data.hayUsuarios;
-  if (registro) Vista.renderizarRegistro(); else Vista.renderizar();
-  const formulario = Vista.obtenerFormulario();
+  const formulario = registro ? Vista.mostrarRegistro() : Vista.mostrarLogin();
   formulario.addEventListener("submit", (e) => { e.preventDefault(); (registro ? enviarRegistro : enviarLogin)(formulario); });
 }
 

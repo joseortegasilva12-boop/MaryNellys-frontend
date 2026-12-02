@@ -4,20 +4,6 @@ import { METODOS_PAGO, numeroFactura } from "../models/ComandaModel.js";
 import { horaLocal, fechaHora } from "../models/Fechas.js";
 export { mostrarErroresFormulario, limpiarErrores } from "./dom.js";
 
-export function renderizarBase(contenedor) {
-  contenedor.innerHTML = `
-    <div class="cabecera-pagina"><div><h1>Caja</h1><p class="sub">Revisa la cuenta, cobra e imprime la factura.</p></div>
-      <div class="resumen-dia" id="resumen-dia"></div></div>
-    <h2 class="subtitulo">Mesas por cobrar</h2>
-    <div class="mapa-mesas chico" id="mesas-cobrar"></div>
-    <div class="caja-grid"><div id="cuenta"></div><div id="pago"></div></div>
-    <h2 class="subtitulo">Facturas de hoy</h2>
-    <div class="card tabla-caja"><table class="tabla"><thead><tr><th>N.°</th><th>Hora</th><th>Mesa</th><th>Pago</th><th>Total</th><th>Estado</th><th></th></tr></thead>
-      <tbody id="facturas-hoy"></tbody></table></div>
-    <h2 class="subtitulo">Novedades de hoy <small>(cancelaciones, cambios y anulaciones)</small></h2>
-    <div class="card pad" id="novedades"></div>`;
-}
-
 export const renderizarResumenDia = ({ cantidad, total }) => {
   $("#resumen-dia").innerHTML = `<span>Ventas de hoy</span><strong>${moneda(total)}</strong><small>${cantidad} factura${cantidad === 1 ? "" : "s"}</small>`;
 };

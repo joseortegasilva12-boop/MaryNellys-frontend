@@ -132,7 +132,6 @@ export async function montar(contenedor) {
 
   const temporizador = setInterval(cargar, 15000); // trae las cuentas nuevas que pide el mesero
 
-  Vista.renderizarBase(contenedor);
   await cargar();
   return () => clearInterval(temporizador);
 }

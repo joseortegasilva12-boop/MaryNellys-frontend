@@ -1,18 +1,89 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Negocio y menú QR · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="negocio">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-negocio">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Negocio y menú QR</h1>
+              <p class="sub">Los datos de la factura y el código QR que lleva a tus clientes al menú en su celular.</p>
+            </div>
+          </div>
+          <div class="dos-col">
+            <form class="card pad" id="form-negocio" novalidate>
+              <h2>Datos de la factura</h2>
+              <div class="campo">
+                <label for="f-nombre">Nombre del restaurante</label>
+                <input id="f-nombre" name="nombre">
+                <span class="error-campo" data-error-for="nombre"></span>
+              </div>
+              <div class="fila-2">
+                <div class="campo">
+                  <label for="f-nit">NIT</label>
+                  <input id="f-nit" name="nit">
+                  <span class="error-campo" data-error-for="nit"></span>
+                </div>
+                <div class="campo">
+                  <label for="f-telefono">Teléfono</label>
+                  <input id="f-telefono" name="telefono">
+                  <span class="error-campo" data-error-for="telefono"></span>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="f-direccion">Dirección</label>
+                <input id="f-direccion" name="direccion">
+                <span class="error-campo" data-error-for="direccion"></span>
+              </div>
+              <div class="campo">
+                <label for="f-mensaje">Mensaje al pie de la factura</label>
+                <input id="f-mensaje" name="mensaje">
+                <span class="error-campo" data-error-for="mensaje"></span>
+              </div>
+              <div class="campo">
+                <label for="f-propina">Propina sugerida (%)</label>
+                <input id="f-propina" name="propina" type="number" min="0" max="30">
+                <span class="error-campo" data-error-for="propina"></span>
+              </div>
+              <p class="alerta" data-error-general hidden></p>
+              <button class="btn btn-oro" type="submit">Guardar datos</button>
+            </form>
+            <div class="card pad">
+              <h2>Menú digital con código QR</h2>
+              <div class="qr-caja" id="qr-caja"></div>
+              <div class="campo">
+                <label for="f-url">Dirección que abre el QR</label>
+                <input id="f-url" inputmode="url">
+                <span class="error-campo" id="error-url"></span>
+              </div>
+              <p class="sub">Para que un celular lo abra, esta dirección debe ser alcanzable desde su red (por ejemplo <code>http://192.168.1.20:8000/html/menu-cliente.html</code> en el mismo Wi‑Fi, o tu dominio cuando lo publiques).</p>
+              <div class="acciones-modal acciones-inicio">
+                <button class="btn btn-oro" data-accion="cartel">Imprimir cartel</button>
+                <button class="btn btn-sec" data-accion="png">Descargar PNG</button>
+                <button class="btn btn-sec" data-accion="copiar">Copiar enlace</button>
+                <a class="btn btn-sec" id="abrir-menu" href="#" target="_blank" rel="noopener">Abrir menú</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

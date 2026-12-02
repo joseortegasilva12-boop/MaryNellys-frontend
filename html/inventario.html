@@ -1,18 +1,66 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Inventario · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="inventario">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-inventario">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Inventario de insumos</h1>
+              <p class="sub">Lo que hay en la cocina. Se descuenta solo al cobrar.</p>
+            </div>
+            <button class="btn btn-oro" id="btn-nuevo-insumo" data-accion="nuevo">+ Nuevo insumo</button>
+          </div>
+          <div class="tarjetas-resumen" id="resumen"></div>
+          <div class="card barra-filtros">
+            <input id="buscar" type="search" placeholder="Buscar insumo…" aria-label="Buscar insumo">
+            <select id="filtro-cat" aria-label="Filtrar por categoría">
+              <option value="">Todas las categorías</option>
+              <option>Granos y cereales</option>
+              <option>Carnes y huevos</option>
+              <option>Verduras y frutas</option>
+              <option>Lácteos</option>
+              <option>Bebidas</option>
+              <option>Despensa</option>
+              <option>Otros</option>
+            </select>
+            <label class="interruptor texto">
+              <input id="solo-bajos" type="checkbox"><span></span> Solo stock bajo o agotado
+            </label>
+          </div>
+          <div class="card tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Insumo</th>
+                  <th>Queda</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-insumos"></tbody>
+            </table>
+          </div>
+          <h2 class="subtitulo">Últimos movimientos</h2>
+          <div class="card pad" id="movimientos"></div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

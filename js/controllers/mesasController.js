@@ -25,7 +25,7 @@ export async function montar(contenedor, usuario) {
     if (!verificar(resMesas) || !verificar(resInsumos)) return;
     mesas = resMesas.data;
     catalogo = armarCatalogo(resPlatos.data, resInsumos.data);
-    Vista.renderizarMapa(contenedor, mesas, esAdmin);
+    Vista.renderizarMapa(mesas);
   }
 
   const visibles = () => filtrarCatalogo(catalogo, { categoria, texto });
@@ -191,5 +191,6 @@ export async function montar(contenedor, usuario) {
     if (mesa) return abrirPedido(Number(mesa.dataset.mesa));
     if (e.target.closest("[data-accion='nueva-mesa']")) abrirNuevaMesa();
   });
+  $("#btn-nueva-mesa").hidden = !esAdmin; // solo el administrador crea mesas
   await cargar();
 }

@@ -74,7 +74,6 @@ export async function montar(contenedor) {
     });
   }
 
-  Vista.renderizarBase(contenedor);
   $("#buscar").addEventListener("input", (e) => { filtro.texto = e.target.value; dibujar(); });
   $("#filtro-cat").addEventListener("change", (e) => { filtro.categoria = e.target.value; dibujar(); });
   $("#solo-bajos").addEventListener("change", (e) => { filtro.soloBajos = e.target.checked; dibujar(); });

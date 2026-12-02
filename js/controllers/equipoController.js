@@ -46,7 +46,6 @@ export async function montar(contenedor, usuario) {
     await cargar();
   }
 
-  Vista.renderizarBase(contenedor);
   contenedor.addEventListener("click", (e) => {
     const boton = e.target.closest("[data-accion]");
     if (!boton) return;

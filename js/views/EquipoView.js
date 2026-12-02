@@ -3,14 +3,6 @@ import { $, esc, abrirModal, campo } from "./dom.js";
 import { ROLES, ETIQUETA_ROL } from "../models/AuthModel.js";
 export { mostrarErroresFormulario, leerFormulario } from "./dom.js";
 
-export function renderizarBase(contenedor) {
-  contenedor.innerHTML = `
-    <div class="cabecera-pagina"><div><h1>Equipo</h1><p class="sub">Solo tú, como administrador, puedes agregar personas y darles acceso al sistema.</p></div>
-      <button class="btn btn-oro" data-accion="nuevo">+ Nuevo integrante</button></div>
-    <div class="card tabla-caja"><table class="tabla"><thead><tr><th>Nombre</th><th>Cargo</th><th>Acceso al sistema</th><th>Estado</th><th></th></tr></thead>
-      <tbody id="tabla-equipo"></tbody></table></div>`;
-}
-
 export function renderizarTabla(empleados, miUsuarioId = null) {
   $("#tabla-equipo").innerHTML = empleados.length ? empleados.map((e) => `
     <tr class="${e.activo ? "" : "fila-anulada"}"><td data-l="Nombre"><strong>${esc(e.nombre)}</strong></td><td data-l="Cargo">${esc(e.cargo)}</td>

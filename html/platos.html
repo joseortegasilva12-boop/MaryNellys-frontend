@@ -1,18 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0F2D24">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <title>Platos · MaryNellys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-page="platos">
-  <div id="app" class="app"></div>
+  <div class="app" id="app">
+    <aside class="sidebar" id="barra-lateral"></aside>
+    <div class="contenido">
+      <header class="topbar" id="barra-superior"></header>
+      <main class="pagina" id="vista">
+        <section id="seccion-platos">
+          <div class="cabecera-pagina">
+            <div>
+              <h1>Gestión de platos</h1>
+              <p class="sub">Crea, edita y activa los platos que ve el cliente en la carta.</p>
+            </div>
+            <button class="btn btn-oro" id="btn-nuevo-plato" data-accion="nuevo">+ Nuevo plato</button>
+          </div>
+          <div class="card barra-filtros">
+            <input id="buscar" type="search" placeholder="Buscar por nombre, descripción o etiqueta…" aria-label="Buscar platos">
+            <select id="filtro-cat" aria-label="Filtrar por categoría">
+              <option value="">Todas las categorías</option>
+              <option>Entrada</option>
+              <option>Plato fuerte</option>
+              <option>Postre</option>
+              <option>Bebida</option>
+            </select>
+          </div>
+          <div class="card tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Plato</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Disponible</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-platos"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="../js/main.js"></script>
 </body>
+
 </html>

@@ -70,7 +70,6 @@ export async function montar(contenedor) {
     toast(disponible ? "Plato disponible" : "Plato marcado como agotado");
   }
 
-  Vista.renderizarBase(contenedor);
   $("#buscar").addEventListener("input", (e) => { filtro.texto = e.target.value; dibujar(); });
   $("#filtro-cat").addEventListener("change", (e) => { filtro.categoria = e.target.value; dibujar(); });
   contenedor.addEventListener("click", (e) => {

@@ -4,19 +4,6 @@ import { UNIDADES, CATEGORIAS_INSUMO, categoriaDe, estadoStock, ETIQUETA_STOCK, 
 import { fechaHora } from "../models/Fechas.js";
 export { mostrarErroresFormulario, leerFormulario } from "./dom.js";
 
-export function renderizarBase(contenedor) {
-  contenedor.innerHTML = `
-    <div class="cabecera-pagina"><div><h1>Inventario de insumos</h1><p class="sub">Lo que hay en la cocina. Se descuenta solo al cobrar.</p></div>
-      <button class="btn btn-oro" data-accion="nuevo">+ Nuevo insumo</button></div>
-    <div class="tarjetas-resumen" id="resumen"></div>
-    <div class="card barra-filtros"><input type="search" id="buscar" placeholder="Buscar insumo…" aria-label="Buscar insumo">
-      <select id="filtro-cat" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>${CATEGORIAS_INSUMO.map((c) => `<option>${c}</option>`).join("")}</select>
-      <label class="interruptor texto"><input type="checkbox" id="solo-bajos"><span></span> Solo stock bajo o agotado</label></div>
-    <div class="card tabla-caja"><table class="tabla"><thead><tr><th>Insumo</th><th>Queda</th><th></th></tr></thead>
-      <tbody id="tabla-insumos"></tbody></table></div>
-    <h2 class="subtitulo">Últimos movimientos</h2><div class="card pad" id="movimientos"></div>`;
-}
-
 export function renderizarResumen({ activos, bajos }) {
   $("#resumen").innerHTML = [["Insumos", String(activos), "en el inventario"], ["Por reponer", String(bajos), "stock bajo o agotado"]]
     .map(([t, v, s]) => `<div class="tarjeta-dato ${t === "Por reponer" && bajos ? "alerta-dato" : ""}"><span>${t}</span><strong>${v}</strong><small>${s}</small></div>`).join("");

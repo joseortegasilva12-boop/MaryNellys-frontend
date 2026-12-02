@@ -32,7 +32,7 @@ export async function montar(contenedor) {
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
-  Vista.renderizarBase(contenedor, negocio, url);
+  Vista.rellenar(negocio, url);
   dibujarQR();
 
   $("#f-url").addEventListener("input", async (e) => {

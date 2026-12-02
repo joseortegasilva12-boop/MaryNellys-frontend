@@ -49,7 +49,8 @@ export async function montar(contenedor) {
     URL.revokeObjectURL(enlace.href);
   }
 
-  Vista.renderizarBase(contenedor, filtro);
+  $("#f-desde").value = filtro.desde;
+  $("#f-hasta").value = filtro.hasta;
   const enlazar = (id, campo) => $(id).addEventListener("input", (e) => { filtro[campo] = e.target.value; dibujar(); });
   enlazar("#f-desde", "desde"); enlazar("#f-hasta", "hasta"); enlazar("#f-metodo", "metodo"); enlazar("#f-estado", "estado"); enlazar("#f-texto", "texto");
   contenedor.addEventListener("click", (e) => {

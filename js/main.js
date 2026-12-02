@@ -26,7 +26,7 @@ async function iniciarPanel(pagina) {
   const res = await AuthService.yo(); // el rol sale de la base de datos, no de lo guardado en el navegador
   if (res.status === 401) return salir();
   if (res.status !== 200) {
-    document.querySelector("#app").innerHTML = `<main class="pagina"><p class="alerta">${res.data.mensaje ?? "No se pudo conectar con el servidor."}</p><button class="btn btn-sec" onclick="location.reload()">Reintentar</button></main>`;
+    document.querySelector("#vista").innerHTML = `<p class="alerta">${res.data.mensaje ?? "No se pudo conectar con el servidor."}</p><button class="btn btn-sec" onclick="location.reload()">Reintentar</button>`;
     return;
   }
   const usuario = res.data.usuario;

@@ -3,15 +3,12 @@ import { $, esc, moneda, abrirModal } from "./dom.js";
 import { horaLocal } from "../models/Fechas.js";
 import { ESTADO_MESA } from "../models/ComandaModel.js";
 
-export function renderizarMapa(contenedor, mesas, puedeAdministrar) {
-  contenedor.innerHTML = `
-    <div class="cabecera-pagina"><div><h1>Mesas del salón</h1><p class="sub">Toca una mesa para abrirla o tomar su pedido.</p></div>
-      ${puedeAdministrar ? `<button class="btn btn-oro" data-accion="nueva-mesa">+ Nueva mesa</button>` : ""}</div>
-    <div class="mapa-mesas">${mesas.length ? mesas.map((m) => `
+export function renderizarMapa(mesas) {
+  $("#mapa-mesas").innerHTML = mesas.length ? mesas.map((m) => `
       <button class="mesa ${m.estado}" data-mesa="${m.id}">
         <span class="mesa-num">${m.numero}</span><span class="mesa-puestos">${m.puestos} puestos</span>
         <span class="insignia ${m.estado}">${ESTADO_MESA[m.estado]}</span></button>`).join("")
-      : `<p class="vacio">Aún no hay mesas. Usa «Nueva mesa» para crear la primera.</p>`}</div>`;
+    : `<p class="vacio">Aún no hay mesas. Usa «Nueva mesa» para crear la primera.</p>`;
 }
 
 export function abrirFormularioMesa() {

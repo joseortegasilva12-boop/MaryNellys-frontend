@@ -18,7 +18,7 @@ export async function montar(contenedor) {
         siguiente: Modelo.SIGUIENTE_ESTADO[estado],
       });
     });
-    Vista.renderizar(contenedor, porEstado);
+    Vista.renderizar(porEstado);
   }
 
   contenedor.addEventListener("click", async (e) => {
